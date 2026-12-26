@@ -27,7 +27,7 @@
 ## 直接运行
 
 - 系统：Windows 10 1809+ / Windows 11，x64。需要交互式桌面会话（悬浮球、屏幕批注与托盘图标都是桌面 UI）。
-- 可执行文件：本次交付副本为 [dist/ClassWheel.exe](dist/ClassWheel.exe)（本地，静态链接 MSVC 运行库，无需另装 VC Redist）。**源码仓库不提交 exe**：发布后请从 [GitHub Releases](https://github.com/Bai00904/Myclass/releases) 页面下载，或使用 CI 的 ClassWheel-win-x64 artifact / 按下文从源码构建。
+- 可执行文件：请从 [GitHub Releases](https://github.com/Bai00904/Myclass/releases) 页面下载，或使用 CI 的 ClassWheel-win-x64 artifact / 按下文从源码构建。
 - **启动权限**：应用清单要求管理员权限（requireAdministrator）。启动时 Windows 会弹出 UAC 确认框（未签名时发布者显示为“未知发布者”）；**必须点击“是”才能运行**，拒绝则程序不会启动。登录自启动时同样会弹 UAC。
 - 首次启动会在 **%APPDATA%\ClassWheel** 生成：
   - **config.ini**：调色盘颜色、笔迹粗细、当前选中项、悬浮球位置、下课确认开关、悬浮球/圆盘大小（wheel.scale）；
@@ -98,12 +98,6 @@ $env:CLASSWHEEL_DATA_DIR = "D:\ClassWheelPortable"
 - 启动与更新：开机自启动（当前用户注册表 HKCU\Software\Microsoft\Windows\CurrentVersion\Run 的 ClassWheel 值）、下课确认开关、固定的更新来源说明与 **检查更新** 按钮（没有 URL 输入框，也没有其他更新设置）。
 - **关闭**（X）或 **最小化** 都只隐藏到托盘；真正退出请用托盘菜单的“退出 ClassWheel”。
 
-### 检查更新
-
-- 更新来源固定为 **[https://github.com/Bai00904/Myclass/releases](https://github.com/Bai00904/Myclass/releases)**；设置中只有 **检查更新** 一个按钮（没有可编辑地址，也不能填写其他链接）。
-- 点击按钮后，后台线程通过 WinHTTP（带超时、最多 1 MB 响应）请求固定地址 **https://api.github.com/repos/Bai00904/Myclass/releases/latest**，读取 tag_name，与本程序版本 **v1.0.0** 做语义化数字版本比较。
-- 有新版本时显示更新信息并询问是否打开上述固定的 Releases 页面（不会使用服务端返回的其它链接）；不会自动下载安装，也不会静默更新。未认证的 GitHub API 有频率限制（HTTP 403 时会提示）。
-- 发布新版本只需在 Bai00904/Myclass 仓库打 tag 并创建 Release，无需修改代码；如果将来迁移仓库，请修改 src/platform/update_source.h 后重新构建。
 
 ## 名单与配置格式
 
@@ -233,9 +227,6 @@ SVG 由自带的极简解析器（[src/ui/svg_icon.cpp](src/ui/svg_icon.cpp)）�
 - 应用不联网，除点击“检查更新”外没有网络访问；无遥测、无账户、无云端存储。
 - 重新分发构建产物时请保留 LICENSE 与本说明。检查更新硬编码指向 Bai00904/Myclass 的 Releases；如果代码托管迁移到其它仓库，需要同步修改 src/platform/update_source.h 中的两个固定地址并重新构建。
 
-## 与原 Myclass 文件夹的关系
-
-原目录里只有一个单文件示例程序 Myclass.cpp（用 <random> 输出 10 个 1–55 随机数）以及 Visual Studio 工程与缓存。按照 task/goal.txt 的功能需求，本次已将其替换为根目录的 CMake C++23 工程（多模块、测试、CI、文档）；旧的 Myclass 工程、x64 中间产物与 .vs 缓存已移除。旧 VS 解决方案不再需要：用上面的 CMake 命令或 CMakePresets.json 即可在 Visual Studio 中生成解决方案并开发。
 
 ## 许可证
 
