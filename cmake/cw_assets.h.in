@@ -1,0 +1,21 @@
+#pragma once
+
+// 由 CMake 在配置阶段从 assets/ 生成。请勿直接编辑本文件。
+// 图标以原始 SVG 字符串内嵌进可执行文件：运行时无需额外的资源目录。
+
+#include <string_view>
+
+namespace cw::assets {
+
+inline constexpr std::string_view kBallSvg = R"CWICON(@CW_BALL_SVG@)CWICON";
+inline constexpr std::string_view kDrawSvg = R"CWICON(@CW_DRAW_SVG@)CWICON";
+inline constexpr std::string_view kAnnotateSvg = R"CWICON(@CW_ANNOTATE_SVG@)CWICON";
+inline constexpr std::string_view kUndoSvg = R"CWICON(@CW_UNDO_SVG@)CWICON";
+inline constexpr std::string_view kClearSvg = R"CWICON(@CW_CLEAR_SVG@)CWICON";
+inline constexpr std::string_view kSettingsSvg = R"CWICON(@CW_SETTINGS_SVG@)CWICON";
+inline constexpr std::string_view kLeaveSvg = R"CWICON(@CW_LEAVE_SVG@)CWICON";
+inline constexpr std::string_view kBackSvg = R"CWICON(@CW_BACK_SVG@)CWICON";
+inline constexpr std::string_view kMenuSvg = R"CWICON(@CW_MENU_SVG@)CWICON";
+inline constexpr std::string_view kDefaultRosterCsv = R"CWICON(@CW_DEFAULT_ROSTER_CSV@)CWICON";
+
+}  // namespace cw::assets
